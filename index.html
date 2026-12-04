@@ -43,8 +43,6 @@
     --su-fondo-3:#8F8A80;       /* testo spento sulle bande */
     --su-fondo-4:#C9C4BA;
     --su-fondo-linea:rgba(255,255,255,.18);
-    --paper-0:rgba(255,255,255,0);   /* il foglio trasparente, per le sfumature */
-    --velo:rgba(10,9,7,.55);
     --logo-filtro:none;               /* il logo nero sul foglio */
     --logo-su-fondo:invert(1) brightness(2);   /* il logo sulle bande */
     --mono:'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
@@ -55,7 +53,7 @@
   :root[data-tema="notte"]{
     --paper:#0d0c0a; --ink:#F2EFE8; --grey:#A19C90; --line:#34312B; --frame:#1a1917; --fondo:#FFFFFF;
     --su-fondo:#0d0c0a; --su-fondo-2:#6F6A5D; --su-fondo-3:#7C776C; --su-fondo-4:#4A463F; --su-fondo-linea:rgba(0,0,0,.16);
-    --paper-0:rgba(13,12,10,0); --velo:rgba(255,255,255,.6); --logo-filtro:invert(1); --logo-su-fondo:none;
+    --logo-filtro:invert(1); --logo-su-fondo:none;
     color-scheme:dark;
   }
   /* il pulsante giorno/notte, nella fascia in alto accanto a IT/EN: un cerchio mezzo pieno che gira */
@@ -88,35 +86,29 @@
     display:flex; flex-direction:column;
   }
 
-  header, footer{
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  header{
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center; justify-content:space-between; gap:16px;
     padding:18px 28px; border-bottom:1px solid var(--line);
     font-size:11px; letter-spacing:.08em; text-transform:uppercase;
   }
-  header{display:grid; grid-template-columns:1fr auto 1fr;}
   header > :last-child{justify-self:end;}
-  footer{border-bottom:none; border-top:1px solid var(--line);}
   .logo{display:flex; align-items:center; text-decoration:none; font-weight:600; letter-spacing:.14em; font-size:13px;}
-  .logo-mark img{height:42px !important; transition:transform .25s var(--ease); transform-origin:left center;}
+  .logo-mark img{height:42px; transition:transform .25s var(--ease); transform-origin:left center;}
   @media (hover:hover){ a.logo-mark:hover img{transform:scale(1.1);} }   /* il logo in alto si ingrandisce un po' passandoci sopra */
   @media (prefers-reduced-motion: reduce){ .logo-mark img{transition:none;} }
-  .logo img{height:30px; width:auto; display:block;}
+  .logo img{width:auto; display:block;}
   .center-label{color:var(--grey);}
-  nav{display:flex; gap:22px;}
-  nav button{font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.55; transition:opacity .2s;}
-  nav button:hover, nav button[aria-current="true"]{opacity:1;}
-  nav button[aria-current="true"]{text-decoration:underline; text-underline-offset:4px;}
 
-  main{flex:1; display:flex; flex-direction:column; justify-content:center; padding:44px 28px; min-width:0;}
+  main{flex:1; min-width:0;}
 
   /* pagina dedicata (progetti, artisti, About us), sopra il sito */
   .panel{
-    position:fixed; inset:0; z-index:5; display:flex; justify-content:center; align-items:flex-start;
-    padding:24px; overflow-y:auto; background:var(--velo);
+    position:fixed; inset:0; display:flex; justify-content:center; align-items:flex-start;
+    padding:24px; overflow-y:auto;
   }
   .panel[hidden]{display:none;}
   .panel-inner{
-    width:100%; max-width:1200px; min-height:calc(100% - 0px);
+    position:relative; width:100%; max-width:1200px; min-height:100%;
     background:var(--paper); border:1px solid var(--line); display:flex; flex-direction:column;
   }
 
@@ -124,10 +116,9 @@
   .prose p + p{margin-top:1em;}
 
   .contacts{display:grid; gap:18px; margin-top:6px;}
-  .contacts dt{font-size:10px; color:var(--grey); letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px;}
+  .contacts dt{font-size:10px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px;}
   .contacts dd{font-size:18px; user-select:all;}
   .contacts dd a{text-decoration:none; border-bottom:1px solid var(--line);}
-  .contacts dd a:hover{border-color:var(--ink);}
   /* pagina Progetti */
 
   .prose h4{font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin:2.6em 0 1em; padding-top:14px; border-top:1px solid var(--line); max-width:62ch;}
@@ -143,8 +134,17 @@
   @keyframes pagina-entra{from{transform:translateX(100%);} to{transform:none;}}
   @keyframes pagina-esce{from{transform:none;} to{transform:translateX(100%);}}
   /* pagina About us: testo a tutta larghezza su schermo largo */
-  #artBody.about-page .prose p{font-size:15px; line-height:1.7;}
   @media (min-width:901px){ #artBody.about-page .prose p{max-width:none;} }
+  /* About us: la polaroid sta a destra del testo, ferma in alto; sul telefono va sotto il testo.
+     Un'ombra leggera la stacca dal foglio bianco, come una foto appoggiata sulla pagina */
+  .about-foto{margin:0;}
+  #artBody .about-foto img{display:block; width:100%; max-width:none; max-height:none; height:auto; cursor:zoom-in;
+    box-shadow:0 1px 2px rgba(0,0,0,.10), 0 10px 28px rgba(0,0,0,.10);}
+  @media (min-width:901px){
+    .about-cols.con-foto{display:grid; grid-template-columns:minmax(0, 1fr) minmax(260px, 30%); gap:64px; align-items:start;}
+    .about-cols.con-foto .about-foto{padding-top:6px;}
+  }
+  @media (max-width:900px){ .about-cols.con-foto .about-foto{max-width:440px; margin-top:36px;} }
   .article-body{padding:40px 28px 80px; display:flex; flex-direction:column; gap:28px;}
   .article-body h2{font-size:48px; font-weight:700; text-transform:uppercase; line-height:1.02; text-wrap:balance;}
   .article-body figure img{display:block; max-width:100%; max-height:72vh; width:auto; height:auto;}
@@ -194,7 +194,7 @@
   .lb.sfondo-opera .lb-cap, .lb.sfondo-opera .lb-top{text-shadow:0 1px 10px rgba(0,0,0,.45);}
   .lb.sfondo-opera .lb-count, .lb.sfondo-opera .lb-cap{color:#D8D3C8;}
   @media (prefers-reduced-motion: reduce){ .lb-bg i{transition:none;} }
-  .lb-stage{position:relative; min-height:0; touch-action:pan-y; user-select:none; -webkit-user-select:none;}
+  .lb-stage{min-height:0; touch-action:pan-y; user-select:none; -webkit-user-select:none;}
   .lb-stage img{position:absolute; inset:0 64px; margin:auto; display:block; max-width:calc(100% - 128px); max-height:100%; width:auto; height:auto; opacity:1; transition:opacity .25s ease;}
   .lb-stage img.load{opacity:0;}
   .lb-cap{min-height:56px; padding:14px 8px 22px; text-align:center; font-size:12px; line-height:1.5; color:#BDB8AE;}
@@ -236,8 +236,10 @@
   .v-face::after{content:''; position:absolute; inset:0; pointer-events:none;}
   .v-face.front::after{background:linear-gradient(to right, rgba(0,0,0,.16), rgba(0,0,0,.04) 6%, transparent 14%);}
   .v-face.back::after{background:linear-gradient(to left, rgba(0,0,0,.16), rgba(0,0,0,.04) 6%, transparent 14%);}
-  .v-face.cover::after{background:linear-gradient(to right, rgba(0,0,0,.18), transparent 4%);}
-  .v-face.backcover::after{background:linear-gradient(to left, rgba(0,0,0,.18), transparent 4%);}
+  /* copertina e retro dei cataloghi: classi v-copertina / v-retro, NON "cover", che è la copertina della home
+     (prendeva altezza, margini e spazi della home e la copertina del catalogo usciva schiacciata) */
+  .v-face.v-copertina::after{background:linear-gradient(to right, rgba(0,0,0,.18), transparent 4%);}
+  .v-face.v-retro::after{background:linear-gradient(to left, rgba(0,0,0,.18), transparent 4%);}
   .v-floor{position:absolute; top:0; height:100%; box-shadow:0 10px 40px rgba(0,0,0,.55); transition:left .7s cubic-bezier(.45,.05,.25,1), width .7s cubic-bezier(.45,.05,.25,1);}
   .v-single{position:relative; width:var(--vpw); height:var(--vph); perspective:calc(var(--vpw) * 4);}
   .v-sheet{position:absolute; inset:0; background:#fff; box-shadow:0 8px 30px rgba(0,0,0,.5); transform-origin:left center; overflow:hidden;}
@@ -280,7 +282,6 @@
   .t-figs figcaption{font-size:10px; color:var(--grey); letter-spacing:.06em; text-transform:uppercase; margin-top:6px;}
   @media (max-width:900px){
     .t-sec{grid-template-columns:minmax(0,1fr); gap:20px;}
-
     .t-figs{contain:none; min-height:0;}
     .t-sec:has(.t-figs.duo) .t-text{position:static;}
     .t-sec:has(.t-figs.grid){grid-template-columns:minmax(0,1fr);}
@@ -294,16 +295,14 @@
   }
   /* selettore lingua IT / EN */
   .lang-switch{display:inline-flex; gap:14px; font-size:13px; letter-spacing:.08em; text-transform:uppercase;}
-  .lang-switch button{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--grey); padding:2px 0; border-bottom:1px solid transparent; background-image:linear-gradient(currentColor, currentColor); background-repeat:no-repeat; background-size:0% 1px; background-origin:border-box; background-position:left bottom; transition:color .2s, background-size .4s var(--ease);}
-  .lang-switch button[aria-pressed="true"]{color:var(--ink); background-size:100% 1px;}
-  .lang-switch button:hover{color:var(--ink);}
-  .hdr-right{display:inline-flex; align-items:center; gap:24px; justify-self:end;}
+  .lang-switch button{font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:2px 0; border-bottom:1px solid transparent; background-image:linear-gradient(currentColor, currentColor); background-repeat:no-repeat; background-size:0% 1px; background-origin:border-box; background-position:left bottom; transition:color .2s, background-size .4s var(--ease);}
+  .lang-switch button[aria-pressed="true"]{background-size:100% 1px;}
+  .hdr-right{display:inline-flex; align-items:center; gap:24px;}
 
   /* ===== pagina unica ===== */
   .top{position:sticky; top:0; z-index:4; background:var(--paper); display:flex; justify-content:space-between; align-items:center; gap:24px; border-bottom:none;}
   /* IT / EN in alto a destra, sulla fascia scura sopra il riquadro del sito (niente striscia in più) */
   .lang-bar{position:absolute; left:0; right:0; bottom:calc(100% + 1px); height:24px; display:flex; justify-content:flex-end; align-items:center; padding:0 28px; color:var(--su-fondo);}
-  .panel-inner{position:relative;}
   /* pagine di progetti, artisti e About us: la riga con logo e il tasto per tornare indietro resta in alto mentre si scorre, come nella home */
   .panel-inner > header{position:sticky; top:-24px; z-index:4; background:var(--paper);}   /* -24px: la fascia scura sopra sale via e la riga si ferma in cima */
   @media (max-width:640px){ .panel-inner > header{top:-28px;} }
@@ -312,13 +311,12 @@
   .article.pag-artista .panel-inner > header{border-bottom:none;}
   /* foto accanto alla bio: allineata al margine destro della pagina (come la linea in alto e quella di "Opere") */
   /* ===== pagina dell'artista, impostata come Soden ===== */
-  .article.pag-artista .article-body{gap:0;}
+  .article.pag-artista .article-body{gap:0; padding-bottom:0;}
   /* in alto un'opera a tutta larghezza, con nome e luogo / anno in bianco */
   /* l'opera sale anche dietro la riga in alto (logo e tasto): finché si è sopra la foto la riga è trasparente, con logo e scritta bianchi */
   /* l'opera resta ferma (come la riga in alto) e il resto della pagina, un foglio bianco, le scorre sopra */
   .a-hero{position:sticky; top:-24px; z-index:0; margin:calc(-40px - var(--hh, 0px)) -28px 0; height:calc(min(64vh, 640px) + var(--hh, 0px)); min-height:360px; overflow:hidden; background:#1a1917;}
   .a-corpo{position:relative; z-index:1; background:var(--paper); margin:0 -28px; padding:64px 28px 80px;}
-  .article.pag-artista .article-body{padding-bottom:0;}
   /* niente filo chiaro intorno: l'opera e la pagina arrivano dritte alle bande nere */
   .article.pag-artista .panel-inner{border-color:var(--fondo);}
   .a-hero::before{content:""; position:absolute; left:0; right:0; top:0; height:190px; z-index:1; background:linear-gradient(to bottom, rgba(0,0,0,.4), rgba(0,0,0,0)); pointer-events:none;}
@@ -427,10 +425,9 @@
   .cslide.no-tr img{transition:none;}
   .cover-mark svg{position:absolute; inset:0; width:100%; height:100%; display:block;}
   @media (max-width:900px){
-    .cover{flex-direction:column; justify-content:space-between; gap:14px; padding:18px 0 16px;}
+    .cover{--title-size:clamp(28px, 9vw, 40px); flex-direction:column; justify-content:space-between; gap:14px; padding:18px 0 16px;}
     .cover-text{display:contents;}
     .cover-mark{order:2; align-self:flex-start; width:var(--mark-size, min(100%, calc(var(--cover-h) - 290px)));}
-    .cover{--title-size:clamp(28px, 9vw, 40px);}
     .cover-side{display:contents;}
     .cover-title{order:3;}
     .cover-about{position:absolute; right:0; bottom:16px;}
@@ -452,7 +449,7 @@
   .sec-head .ttl{font-size:clamp(40px, 6vw, 72px); font-weight:700; text-transform:uppercase; line-height:.95; letter-spacing:-.01em;}
 
   .psec-pad{padding:56px 0 80px;}
-  
+
   /* le sezioni, sulla riga del logo */
   .sec-strip{display:flex; align-items:center; gap:0 48px;}
   /* su schermo largo il menu sta al centro della riga, il logo a sinistra */
@@ -462,7 +459,7 @@
     .top .logo{justify-self:start;}   /* il link del logo resta grande quanto il logo */
   }
   @media (min-width:641px) and (max-width:900px){ .sec-strip{gap:0 28px;} }
-  .sec-strip button{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey); opacity:1; padding:8px 0; cursor:pointer; transition:color .2s;}
+  .sec-strip button{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey); opacity:1; padding:8px 0; cursor:pointer;}
   .sec-strip button:hover, .sec-strip button:focus-visible{color:var(--ink); opacity:1;}
   /* passandoci sopra con il cursore la voce si ingrandisce un po' (senza spostare le altre) */
   .sec-strip button{background-image:linear-gradient(currentColor, currentColor); background-repeat:no-repeat; background-size:0% 1px; background-position:left bottom 5px; transition:color .2s, transform .25s var(--ease), background-size .4s var(--ease);}
@@ -474,32 +471,11 @@
     .sec-strip{flex:1; justify-content:flex-end; gap:0 12px;}
     .sec-strip button{font-size:11px; letter-spacing:.03em;}
   }
-  .psec .prose p{font-size:15px; line-height:1.7; max-width:62ch;}
-  .psec .prose p + p{margin-top:1em;}
-  /* testo che si apre a tendina: About us (primi due paragrafi visibili) e i capitoli dei progetti (primo paragrafo visibile) */
-  /* chiuso: si intravedono le prime due righe del testo che segue, che sfumano nel bianco (come nelle biografie) */
-  .fold{position:relative; overflow:hidden; max-height:66px; transition:max-height .6s cubic-bezier(.6,0,.2,1);}
-  .fold::after{content:""; position:absolute; left:0; right:0; bottom:0; height:66px; background:linear-gradient(to bottom, var(--paper-0), var(--paper) 92%); pointer-events:none; transition:opacity .35s ease;}
-  .fold.open::after{opacity:0;}
-  .fold-in > p:first-child{margin-top:1em;}
-  .fold-toggle[hidden]{display:none;}
-  .fold-toggle{display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:12px 0 4px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); border-bottom:1px solid var(--ink);}
-  .fold-toggle::after{content:""; width:7px; height:7px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform .3s ease;}
-  .fold-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg);}
-  .fold-toggle:hover{opacity:.6;}
-  @media (prefers-reduced-motion:reduce){ .fold, .fold-toggle::after{transition:none;} }
-  .t-text > .fold-toggle + .catalogs{margin-top:1.6em;}
-  /* biografie: la parte visibile è lunga quanto quella di Antonio Alberti; in fondo una sfumatura */
   .t-text{position:relative;}
-  .bio-clip{position:relative; overflow:hidden; transition:max-height .6s cubic-bezier(.6,0,.2,1);}
-  .bio-clip.cut::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3.4em; background:linear-gradient(to bottom, var(--paper-0), var(--paper)); pointer-events:none; transition:opacity .3s ease;}
-  .bio-clip.cut.open::after{opacity:0;}
-  .bio-prova{position:absolute; left:0; right:0; top:0; visibility:hidden; pointer-events:none;}
-  @media (prefers-reduced-motion:reduce){ .bio-clip{transition:none;} }
 
   /* schede orizzontali */
   .track-wrap{position:relative;}
-  .htrack{display:flex; gap:28px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:14px; scrollbar-width:thin; scrollbar-color:var(--line) transparent;}
+  .htrack{display:flex; gap:28px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--line) transparent;}
   .hcard{flex:0 0 auto; width:min(420px, 78vw); scroll-snap-align:start; display:flex; flex-direction:column; gap:10px; text-align:left; cursor:pointer;}
   .hpic{position:relative; display:block; width:100%; aspect-ratio:4/5; overflow:hidden; background:transparent;}   /* nessun fondo chiaro intorno alle foto */
   /* le foto che scorrono restano nel loro formato (verticali, quadrate, orizzontali); solo la copertina riempie tutto il riquadro */
@@ -531,8 +507,6 @@
   .hcard:hover .hgo{opacity:.6;}
   /* mentre si trascina con il mouse */
   .trascina{scroll-snap-type:none !important; cursor:grabbing;}
-  /* su pc la fila di foto dei progetti scorre libera con due dita sul trackpad, senza scatti */
-  @media (hover:hover) and (pointer:fine){ #artBody.proj-flow.proj-flow .riga.riga.riga.riga{scroll-snap-type:none;} #artBody.proj-flow.proj-flow .riga.riga.riga > figure{scroll-snap-align:none;} }
   .trascina *{cursor:grabbing !important;}
 
   /* opere in fila nella pagina dedicata dell'artista: tutte della stessa altezza */
@@ -541,11 +515,9 @@
   .otrack{display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:14px; scrollbar-width:thin; scrollbar-color:var(--line) transparent;}
   .otrack figure{flex:0 0 auto; scroll-snap-align:start; width:min(420px, 78vw); margin:0;}
   .otrack .ofr{position:relative; display:block; width:100%; aspect-ratio:4/5; background:transparent; overflow:hidden; padding:0; border:0;}   /* niente fondo grigio dietro le opere: si vede solo l'opera, sul bianco della pagina */
-  .otrack button.ofr{cursor:pointer;}
   /* titolo dell'opera sotto la foto; la scheda tecnica si apre a tendina */
   .otrack figcaption{margin-top:10px;}
   .opera-tit{display:flex; width:100%; align-items:baseline; justify-content:space-between; gap:14px; padding:2px 0; text-align:left; font-size:13px; line-height:1.35; font-weight:600; color:var(--ink);}
-  button.opera-tit{cursor:pointer;}
   .opera-tit i{flex:none; position:relative; width:11px; height:11px; transition:transform .3s ease;}
   .opera-tit i::before, .opera-tit i::after{content:""; position:absolute; left:0; right:0; top:5px; height:1.5px; background:currentColor;}
   .opera-tit i::after{transform:rotate(90deg);}
@@ -574,6 +546,12 @@
   @media (max-width:900px){
     #artBody.proj-flow .t-figs .riga.riga.riga > figure > :is(img, video){width:auto; height:220px; max-width:none; max-height:none; object-fit:contain;}
     #artBody.proj-flow .t-figs.stack .stack-in.riga, #artBody.proj-flow .t-figs.riga:not(.stack){gap:10px;}
+  }
+  /* su pc la fila di foto dei progetti scorre libera con due dita sul trackpad, senza scatti
+     (stessi nomi delle regole della fila qui sopra: venendo dopo, prendono il loro posto) */
+  @media (hover:hover) and (pointer:fine){
+    #artBody.proj-flow .t-figs.stack .stack-in.riga, #artBody.proj-flow .t-figs.riga:not(.stack){scroll-snap-type:none;}
+    #artBody.proj-flow .riga.riga > figure{scroll-snap-align:none;}
   }
   /* Pagine dei progetti a schermo largo: come su telefono, testo a tutta larghezza e foto sotto il loro capitolo */
   @media (min-width:901px){
@@ -620,7 +598,6 @@
   .prose blockquote.citazione{margin:30px 0 6px; padding-left:22px; border-left:2px solid var(--ink); max-width:60ch;}
   .citazione p{font-size:20px; line-height:1.5; font-weight:300; font-style:italic;}
   .citazione cite{display:block; margin-top:12px; font-style:normal; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--grey);}
-  .cat-link{background:none; font-family:inherit; cursor:pointer;}
   @media (max-width:640px){ .citazione p{font-size:17px;} .art-sub{font-size:15px;} }
   /* fine pagina dei progetti: fascia nera con i contatti e il progetto successivo (copre anche il bordo chiaro, come i Contatti in home) */
   .p-fine{background:var(--fondo); color:var(--su-fondo); margin:56px -29px -81px; padding:56px 29px 64px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:40px 56px; align-items:end;}
@@ -656,8 +633,10 @@
     #artBody.proj-flow .t-sec:has(img[src*="fila-accanto"]) .t-text{position:static;}
   }
   /* una sola foto verticale: accanto al testo (su telefono sotto, a tutta larghezza) */
-  @media (min-width:901px){ #artBody.proj-flow .t-sec.lato{grid-template-columns:minmax(0,1fr) minmax(0, 36%); gap:48px;} }
-  @media (min-width:901px){ #artBody.proj-flow .t-sec.lato .t-figs.giusto figure :is(img, video){max-height:82vh;} }
+  @media (min-width:901px){
+    #artBody.proj-flow .t-sec.lato{grid-template-columns:minmax(0,1fr) minmax(0, 36%); gap:48px;}
+    #artBody.proj-flow .t-sec.lato .t-figs.giusto figure :is(img, video){max-height:82vh;}
+  }
   /* elenchi affiancati in colonne */
   #artBody .cols{display:grid; gap:24px 40px; margin-top:1.6em;}
   #artBody .cols.lista{grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));}
@@ -707,11 +686,15 @@
     .panel{overflow-x:hidden;}
     .panel-inner::before{content:""; position:absolute; z-index:-1; top:0; bottom:0; left:50%; width:100vw; margin-left:-50vw; background:var(--paper); pointer-events:none;}
     .panel-inner, .article.pag-artista .panel-inner{border-left-color:transparent; border-right-color:transparent;}
+    /* pagine degli artisti: la foto grande in alto esce dalla colonna e va da un bordo all'altro della finestra
+       (-29px = 28px di margine interno + 1px del bordo; il resto è lo spazio bianco ai lati della colonna) */
+    .a-hero{margin-left:calc(-29px - (100vw - 1200px) / 2); margin-right:calc(-29px - (100vw - 1200px) / 2);}
+    /* il foglio bianco con biografia e opere, salendo, copre la foto per tutta la larghezza e non solo nella colonna */
+    .a-corpo{box-shadow:0 0 0 100vmax var(--paper); clip-path:inset(0 -100vmax);}
     .p-fine{box-shadow:0 0 0 100vmax var(--fondo); clip-path:inset(0 -100vmax);}
   }
   @media (max-width:900px){
     .contact-row{grid-template-columns:minmax(0,1fr);}
-
   }
   @media (max-width:640px){
     #page{padding:0 16px;}
@@ -724,23 +707,14 @@
   @media (prefers-reduced-motion: reduce){ .close{transition:none;} }
   @media (max-width:640px){ .close{font-size:13px; letter-spacing:.08em;} }
 
-  @media (prefers-reduced-motion: reduce){
-    .sec-head .ttl{transition:none;}
-  }
   @media (max-width:640px){
     .frame{margin:31px 0 0; border:none; min-height:calc(100% - 31px);}
     .lang-bar{bottom:100%; height:28px; padding:0 16px;}
     .frame > .lang-bar{height:31px;}
-    .logo-mark img{height:38px !important;}
-    header, footer{padding:14px 16px; font-size:9.5px;}
-    .logo img{height:24px;}
-    footer .logo img{height:18px;}
+    .logo-mark img{height:38px;}
+    header{padding:14px 16px; font-size:9.5px;}
     .center-label{visibility:hidden;}
-    footer nav{display:none;}
-    main{padding:28px 16px;}
-
     .panel{padding:28px 0 0;}
-    
   }
 </style>
 
@@ -840,6 +814,7 @@ const SEZIONI = [
   {
     id: 'about',
     nome: 'About us',
+    foto: 'img/about/polaroid.jpg',   // la polaroid nella pagina About us: accanto al testo sul computer, sotto il testo sul telefono
     en: {
       nome: 'About us',
       testo: ["Outframe is an independent collective based in Milan. It was founded by Pietro Alberti and Elia Giatti with the aim of rethinking the way contemporary art is produced, communicated and shared.", "The name is a statement of intent: it comes from the desire to step outside the frame of institutional conventions in the art world. We see artworks as tools for dialogue between disciplines, cultural spaces, artists and audiences, able to create fertile ground for a reflection that goes beyond pure contemplation.", "To allow young artists to devote themselves entirely to their research, we take care of everything around the works: curation, production, installation, communication, and legal and organisational management.", "Every work is the result of a journey and a body of research. That is why we give space to young Italian and international artists, so that they can fully express their identity, and we value not only the works but also the people who make them and the thinking they come from.", "We tell the story of their journey through editorial and audiovisual content, talks and workshops that accompany the exhibitions and extend their visibility.", "The exhibition space is not a neutral container but a dynamic element the works enter into a relationship with. Any venue can become part of the curatorial project, and every exhibition can bring together different languages: visual arts, photography, design, performance and music. The dialogue between these practices is central to our work.", "The audience is at the centre too. Contemporary art is often seen as distant and reserved for a few, especially by younger generations. We belong to that generation ourselves, like the artists we work with: we want visitors to our exhibitions to recognise themselves in the people who create and organise them, and to discover that this world is closer than it seems. We offer authentic, accessible and engaging experiences that go beyond traditional ways of exhibiting, without giving up the quality and depth of the content.", "Finally, we believe in the value of connecting artists, spaces, professionals and independent organisations, building a stronger cultural system founded on collaboration and the sharing of skills.", "Our goal is to make Outframe a cultural hub and a point of reference for artists, professionals and anyone who wants to get closer to contemporary art, while staying true to the idea and principles we started from."],
@@ -1562,18 +1537,17 @@ With Louis Jacquet he exhibited in [*Il Peso del Cielo*](#il-peso-del-cielo), OU
           { src: 'img/antonio-opere/07.jpg?v=2', titolo: 'Passaggio I–III', scheda: { it: ['Tecnica mista, 90 × 120 cm ciascuno'], en: ['Mixed media, 90 × 120 cm each'] } },
           { src: 'img/antonio-opere/08.jpg?v=2', titolo: 'Icaro e Curiosità (quartetto)', scheda: { it: ['Vignette I–IV', 'Tecnica mista, 65 × 70 cm ciascuna'], en: ['Vignettes I–IV', 'Mixed media, 65 × 70 cm each'] } },
           { src: 'img/antonio-opere/09.jpg?v=2', titolo: 'Nasso', scheda: { it: ['Tecnica mista, 90 × 180 cm'], en: ['Mixed media, 90 × 180 cm'] } },
-          { src: 'img/antonio-opere/10.jpg?v=2', titolo: 'Prima del Sole · Forma C.M.', scheda: { it: ['Prima del Sole — tecnica mista, 100 × 150 cm', 'Forma C.M. — cera, 30 × 105 cm'], en: ['Prima del Sole — mixed media, 100 × 150 cm', 'Forma C.M. — wax, 30 × 105 cm'] } },
           { src: 'img/antonio-opere/11.jpg?v=2', titolo: 'Sequenza di una Caduta', scheda: { it: ['Tecnica mista, 150 × 200 cm'], en: ['Mixed media, 150 × 200 cm'] } },
           { src: 'img/antonio-opere/12.jpg?v=2', titolo: 'Sequenza di una Caduta', scheda: { it: ['Tecnica mista, 100 × 150 cm'], en: ['Mixed media, 100 × 150 cm'] } },
           { src: 'img/antonio-opere/13.jpg?v=2' },   // titolo e scheda tecnica ancora da avere
           { src: 'img/antonio-opere/14.jpg?v=2', titolo: 'Il Volo del Matto I–II', scheda: { it: ['Tecnica mista, 120 × 180 cm ciascuno'], en: ['Mixed media, 120 × 180 cm each'] } },
         ],
-        foto: ['img/antonio-alberti/ritratto.jpg', 'img/antonio-opere/01.jpg?v=2', 'img/antonio-opere/02.jpg?v=2', 'img/antonio-opere/03.jpg?v=2', 'img/antonio-opere/04.jpg?v=2', 'img/antonio-opere/05.jpg?v=2', 'img/antonio-opere/06.jpg?v=2', 'img/antonio-opere/07.jpg?v=2', 'img/antonio-opere/08.jpg?v=2', 'img/antonio-opere/09.jpg?v=2', 'img/antonio-opere/10.jpg?v=2', 'img/antonio-opere/11.jpg?v=2', 'img/antonio-opere/12.jpg?v=2', 'img/antonio-opere/13.jpg?v=2', 'img/antonio-opere/14.jpg?v=2', 'img/antonio-alberti/02.jpg?v=2'],
+        foto: ['img/antonio-alberti/ritratto.jpg', 'img/antonio-opere/01.jpg?v=2', 'img/antonio-opere/02.jpg?v=2', 'img/antonio-opere/03.jpg?v=2', 'img/antonio-opere/04.jpg?v=2', 'img/antonio-opere/05.jpg?v=2', 'img/antonio-opere/06.jpg?v=2', 'img/antonio-opere/07.jpg?v=2', 'img/antonio-opere/08.jpg?v=2', 'img/antonio-opere/09.jpg?v=2', 'img/antonio-opere/11.jpg?v=2', 'img/antonio-opere/12.jpg?v=2', 'img/antonio-opere/13.jpg?v=2', 'img/antonio-opere/14.jpg?v=2', 'img/antonio-alberti/02.jpg?v=2'],
       },
       {
         nome: 'Louis Jacquet',
         instagram: 'loy_jacquet',
-        hero: { src: 'img/louis-jacquet/01.jpg?v=2', pos: 'center 30%' },
+        hero: { src: 'img/louis-jacquet/opera-04.jpg', pos: 'center 50%' },
         origine: 'Parigi, 2004',   // dal catalogo de Il Peso del Cielo
         testo: `
 Louis Jacquet è un artista nato a Parigi, che vive e lavora a Milano. Il suo lavoro abita la soglia tra la vita e la morte: come un archeologo che indaga i frammenti di un tempio dimenticato, crea opere che evocano la caduta, il memento mori e il giudizio finale.
@@ -1598,8 +1572,20 @@ His process starts from drawing, which turns the nude body, modern and ancient, 
 With Antonio Alberti he exhibited in [*Il Peso del Cielo*](#il-peso-del-cielo), OUTFRAME's first exhibition.
 ` },
         // Pagina dedicata: accanto alla biografia la prima foto dello scorrimento; sotto, le opere una di fianco all'altra
-        opere: ['img/louis-jacquet/07.jpg?v=2', 'img/louis-jacquet/01.jpg?v=2', 'img/louis-jacquet/03.jpg?v=2', 'img/louis-jacquet/05.jpg?v=2'],
-        foto: ['img/louis-jacquet/06.jpg?v=2', 'img/louis-jacquet/07.jpg?v=2', 'img/louis-jacquet/02.jpg?v=2', 'img/louis-jacquet/01.jpg?v=2', 'img/louis-jacquet/03.jpg?v=2', 'img/louis-jacquet/04.jpg?v=2', 'img/louis-jacquet/05.jpg?v=2'],
+        // opere: titoli, tecniche e misure dati dall'artista
+        opere: [
+          { src: 'img/louis-jacquet/opera-01.jpg', titolo: 'Cavaliere Bianco', scheda: { it: ['Pittura acrilica, pastello a olio su tela di plastica', '140 × 190 cm'], en: ['Acrylic paint and oil pastel on plastic canvas', '140 × 190 cm'] } },
+          { src: 'img/louis-jacquet/opera-02.jpg', titolo: 'Cavaliere Rosso', scheda: { it: ['Pittura acrilica, pastello a olio su tela di plastica', '140 × 190 cm'], en: ['Acrylic paint and oil pastel on plastic canvas', '140 × 190 cm'] } },
+          { src: 'img/louis-jacquet/opera-03.jpg', titolo: 'Cavaliere Nero', scheda: { it: ['Pittura acrilica, pastello a olio su tela militare', '150 × 190 cm'], en: ['Acrylic paint and oil pastel on military canvas', '150 × 190 cm'] } },
+          { src: 'img/louis-jacquet/opera-09.jpg', titolo: 'Martire allo sguardo', scheda: { it: ['Pittura acrilica e pastello a olio su manifesto', '140 × 190 cm'], en: ['Acrylic paint and oil pastel on poster', '140 × 190 cm'] } },
+          { src: 'img/louis-jacquet/opera-10.jpg', titolo: 'Martire alla mano', scheda: { it: ['Pittura acrilica e pastello a olio su manifesto', '140 × 190 cm'], en: ['Acrylic paint and oil pastel on poster', '140 × 190 cm'] } },
+          { src: 'img/louis-jacquet/opera-08.jpg', titolo: 'Martire alla stella', scheda: { it: ['Pittura acrilica, pastello a olio su manifesto', '140 × 190 cm'], en: ['Acrylic paint and oil pastel on poster', '140 × 190 cm'] } },
+          { src: 'img/louis-jacquet/opera-04.jpg', titolo: 'Variazione di un’inerzia', scheda: { it: ['Acrilico e pastello a olio su tela di plastica', '134 × 68 cm'], en: ['Acrylic and oil pastel on plastic canvas', '134 × 68 cm'] } },
+          { src: 'img/louis-jacquet/opera-05.jpg', titolo: 'Variazione di un volo', scheda: { it: ['Acrilico e pastello a olio su rame, alluminio e legno', '134 × 68 cm'], en: ['Acrylic and oil pastel on copper, aluminium and wood', '134 × 68 cm'] } },
+          { src: 'img/louis-jacquet/opera-07.jpg', titolo: 'Variazione di una traiettoria', scheda: { it: ['Acrilico su legno, plastica alveolare e tela in PVC', '134 × 68 cm'], en: ['Acrylic on wood, corrugated plastic and PVC canvas', '134 × 68 cm'] } },
+          { src: 'img/louis-jacquet/opera-06.jpg', titolo: 'Lo Sfacelo del Dubbio', scheda: { it: ['Acrilico e pastelli su telone in PVC', '205 × 140 cm'], en: ['Acrylic and pastels on PVC tarpaulin', '205 × 140 cm'] } },
+        ],
+        foto: ['img/louis-jacquet/06.jpg?v=2', 'img/louis-jacquet/opera-01.jpg', 'img/louis-jacquet/opera-02.jpg', 'img/louis-jacquet/opera-03.jpg', 'img/louis-jacquet/opera-09.jpg', 'img/louis-jacquet/opera-10.jpg', 'img/louis-jacquet/opera-08.jpg', 'img/louis-jacquet/opera-04.jpg', 'img/louis-jacquet/opera-05.jpg', 'img/louis-jacquet/opera-07.jpg', 'img/louis-jacquet/opera-06.jpg'],
       },
       {
         nome: 'Martina Licalsi',
@@ -1667,8 +1653,21 @@ At the Academy, after a year of rethinking, came the landscapes: quick urban vie
 Since his final year at the Academy he has explored the world of Muay Thai, refining his line. In his latest works the compositions grow more complex: Muay Thai is no longer just a subject to depict, but the ground through which he defines his own language.
 ` },
         // Pagina dedicata: accanto alla biografia la sua foto; sotto, i quadri uno di fianco all'altro
-        opere: ['img/andrea-macchi/01.jpg', 'img/andrea-macchi/02.jpg', 'img/andrea-macchi/03.jpg', 'img/andrea-macchi/04.jpg', 'img/andrea-macchi/05.jpg'],
-        foto: ['img/andrea-macchi/06.jpg', 'img/andrea-macchi/01.jpg', 'img/andrea-macchi/02.jpg', 'img/andrea-macchi/03.jpg', 'img/andrea-macchi/04.jpg', 'img/andrea-macchi/05.jpg'],
+        opere: [
+          // titoli e misure dati dall'artista; le opere senza titolo sono ancora da completare
+          { src: 'img/andrea-macchi/opera-01.jpg', titolo: 'Danza degli spiriti', scheda: { it: ['100 × 72 cm'], en: ['100 × 72 cm'] } },
+          { src: 'img/andrea-macchi/opera-02.jpg', titolo: 'Thai Box (Rosso 1)', scheda: { it: ['130 × 180 cm'], en: ['130 × 180 cm'] } },
+          { src: 'img/andrea-macchi/opera-03.jpg', titolo: 'Thai Box (Pink Flashes)', scheda: { it: ['Serie K.O.', '100 × 80 cm'], en: ['K.O. series', '100 × 80 cm'] } },
+          'img/andrea-macchi/opera-04.jpg',
+          { src: 'img/andrea-macchi/opera-05.jpg', titolo: 'Thai Box (Gomitata!!!)', scheda: { it: ['Serie Clinch Work', '70 × 100 cm'], en: ['Clinch Work series', '70 × 100 cm'] } },
+          'img/andrea-macchi/opera-06.jpg',
+          'img/andrea-macchi/opera-07.jpg',
+          { src: 'img/andrea-macchi/02.jpg', titolo: 'Thai Box (Spazzata)', scheda: { it: ['Serie Clinch Work', '70 × 100 cm'], en: ['Clinch Work series', '70 × 100 cm'] } },
+          'img/andrea-macchi/03.jpg',
+          { src: 'img/andrea-macchi/04.jpg', titolo: 'Ritratto brutto' },
+          { src: 'img/andrea-macchi/05.jpg', titolo: 'Thai Box', scheda: { it: ['Serie Clinch Work', '80 × 100 cm'], en: ['Clinch Work series', '80 × 100 cm'] } },
+        ],
+        foto: ['img/andrea-macchi/06.jpg', 'img/andrea-macchi/opera-01.jpg', 'img/andrea-macchi/opera-02.jpg', 'img/andrea-macchi/opera-03.jpg', 'img/andrea-macchi/opera-04.jpg', 'img/andrea-macchi/opera-05.jpg', 'img/andrea-macchi/opera-06.jpg', 'img/andrea-macchi/opera-07.jpg', 'img/andrea-macchi/02.jpg', 'img/andrea-macchi/03.jpg', 'img/andrea-macchi/04.jpg', 'img/andrea-macchi/05.jpg'],
       },
     ],
   },
@@ -1794,9 +1793,8 @@ function renderPage() {
     // tutte le sezioni una dopo l'altra: si scorre per tutta la pagina
     return `<section class="psec" id="${s.id}"><div class="psec-pad">${sectionHead(s)}${body}</div></section>`;
   }).join('');
-  page.querySelectorAll('.hcard').forEach(c => { c._slide = 0; });
-  if (typeof impila === 'function') { impila(); fitCover(); }
-  if (typeof osservaSchede === 'function') osservaSchede();
+  impila(); fitCover();
+  osservaSchede();
 }
 
 /* foto che scorrono dentro ogni scheda */
@@ -1822,12 +1820,12 @@ function spegni(c) {
   const tr = c.closest('.htrack');
   if (tr && !tr.querySelector('.hcard.attiva')) tr.classList.remove('ha-attiva');
 }
+const senzaMouse = window.matchMedia('(hover: none)').matches;
 // con il mouse: quando il cursore lascia la scheda, tutte tornano uguali
-if (!window.matchMedia('(hover: none)').matches) {
+if (!senzaMouse) {
   page.addEventListener('mouseover', e => { const c = e.target.closest('.hcard'); page.querySelectorAll('.hcard.attiva').forEach(x => { if (x !== c) spegni(x); }); });
   page.addEventListener('mouseleave', () => page.querySelectorAll('.hcard.attiva').forEach(spegni));
 }
-const senzaMouse = window.matchMedia('(hover: none)').matches;
 if (!reduceMotion && !senzaMouse) setInterval(() => {
   // con il mouse: scorrono solo le foto della scheda sotto il cursore
   // (sul telefono no: dopo un tocco il browser lascia la scheda "sotto il dito" e scorrevano le foto sbagliate)
@@ -1872,28 +1870,6 @@ function openVoce(si, i) {
   if (!v.testo) return;
   active = si; projActive = i;
   openArticle(i);
-}
-// apre o chiude un testo a tendina; richiudendo da più in basso la pagina risale insieme al testo, così il pulsante resta in vista
-const PEEK = 66;   // altezza della parte che si intravede quando il testo è chiuso (vedi .fold)
-function piega(btn, box, aperto, scroller) {
-  const pieno = box.scrollHeight;
-  if (aperto) {
-    box.classList.add('open');
-    box.style.maxHeight = pieno + 'px';
-    setTimeout(() => { if (box.classList.contains('open')) box.style.maxHeight = 'none'; }, 650);
-  } else {
-    const dopo = btn.getBoundingClientRect().top - (pieno - PEEK);
-    if (dopo < 150) {
-      scroller.style.overflowAnchor = 'none';
-      scroller.scrollTo({ top: Math.max(0, scroller.scrollTop + dopo - innerHeight * .55), behavior: reduceMotion ? 'auto' : 'smooth' });
-      setTimeout(() => { scroller.style.overflowAnchor = ''; }, 900);
-    }
-    box.style.maxHeight = pieno + 'px'; void box.offsetHeight;
-    box.classList.remove('open'); box.style.maxHeight = '';
-  }
-  box.inert = !aperto;
-  btn.setAttribute('aria-expanded', aperto);
-  btn.textContent = t(aperto ? 'aboutLess' : 'aboutMore');
 }
 page.addEventListener('submit', e => {
   const f = e.target.closest('#nlForm'); if (!f) return;
@@ -2038,7 +2014,7 @@ window.addEventListener('resize', fitCover);
   const visibile = new Promise(r => { if (document.visibilityState === 'visible') r(); else document.addEventListener('visibilitychange', function f() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', f); r(); } }); });
   Promise.all([caricata, inVista, visibile]).then(arriva);
 })();
-document.getElementById('coverGo').addEventListener('click', () => openAbout());
+coverGo.addEventListener('click', () => openAbout());
 function apriSezione(sec) {
   sec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
 }
@@ -2070,7 +2046,6 @@ function anteprimaHtml(src) {
   return b ? `<p>${inlineMd(b.replace(/\n/g, ' '))}</p>` : '';
 }
 function testoHtml(src) {
-  const inline = inlineMd;
   const imgRe = /^!\[(.*?)\]\((.+?)\)$/;
   const catRe = /^\[!\[(.*?)\]\((.+?)\)\]\(catalogo:([a-z0-9-]+)\)$/;
   const secs = [{ text: '', figs: [] }];
@@ -2081,8 +2056,8 @@ function testoHtml(src) {
     b = b.trim();
     if (!b || b === '---' || b.startsWith('# ')) return;
     if (b === '+++') { flush(); secs.push({ text: '', figs: [], sub: true }); return; }   // nuovo blocco nello stesso capitolo
-    if (b.startsWith('## ')) { flush(); secs.push({ text: `<h4>${inline(b.slice(3).replace(/^\d+\s*[—-]\s*/, ''))}</h4>`, figs: [] }); return; }
-    if (b.startsWith('### ')) { flush(); cur().text += `<h5>${inline(b.slice(4))}</h5>`; return; }
+    if (b.startsWith('## ')) { flush(); secs.push({ text: `<h4>${inlineMd(b.slice(3).replace(/^\d+\s*[—-]\s*/, ''))}</h4>`, figs: [] }); return; }
+    if (b.startsWith('### ')) { flush(); cur().text += `<h5>${inlineMd(b.slice(4))}</h5>`; return; }
     const ls = b.split('\n');
     if (ls.every(l => catRe.test(l.trim()))) {
       flush();
@@ -2102,12 +2077,12 @@ function testoHtml(src) {
     if (ls.every(l => l.trim().startsWith('>'))) {
       flush();
       const r = ls.map(l => l.trim().replace(/^>\s?/, '')), firma = /^[—-]\s/.test(r[r.length - 1]) ? r.pop().replace(/^[—-]\s*/, '') : '';
-      cur().text += `<blockquote class="citazione"><p>${inline(r.join(' '))}</p>${firma ? `<cite>${inline(firma)}</cite>` : ''}</blockquote>`;
+      cur().text += `<blockquote class="citazione"><p>${inlineMd(r.join(' '))}</p>${firma ? `<cite>${inlineMd(firma)}</cite>` : ''}</blockquote>`;
       return;
     }
-    if (ls.length === 2 && /^\*\*.+\*\*$/.test(ls[0].trim()) && !/^\*\*/.test(ls[1].trim())) { credits.push(`<p class="credit">${inline(ls[0])}<span>${inline(ls[1])}</span></p>`); return; }
+    if (ls.length === 2 && /^\*\*.+\*\*$/.test(ls[0].trim()) && !/^\*\*/.test(ls[1].trim())) { credits.push(`<p class="credit">${inlineMd(ls[0])}<span>${inlineMd(ls[1])}</span></p>`); return; }
     flush();
-    cur().text += `<p>${ls.map(inline).join('<br>')}</p>`;
+    cur().text += `<p>${ls.map(inlineMd).join('<br>')}</p>`;
   });
   flush();
   return secs.filter(x => x.text || x.figs.length).map(x => sezioneHtml(x.text, x.figs, x.sub)).join('');
@@ -2134,6 +2109,8 @@ function fineProgetto(s, p) {
 
 /* ---------- pagina dedicata (testo completo) ---------- */
 const article = document.getElementById('article');
+const artBody = document.getElementById('artBody');                          // il contenuto della pagina, ridisegnato a ogni apertura
+const artTestata = article.querySelector('.panel-inner > header');          // la riga in alto della pagina (logo e "Indietro")
 // i titoli dei progetti vanno sempre in corsivo, anche fuori dai testi (schede, titoli delle pagine, cataloghi)
 const TITOLI_CORSIVI = ['Il Peso del Cielo', 'Art d’Enfer II', 'Art d’Enfer'];
 // i titoli più lunghi prima, così «Art d’Enfer II» va tutto in corsivo e non solo «Art d’Enfer»
@@ -2234,99 +2211,9 @@ function colonne(root) {
     chiudi();
   });
 }
-// capitoli compressi: resta visibile il titolo e il primo paragrafo, il resto del testo si apre col pulsante;
-// le foto (e i cataloghi) restano sempre visibili
-let capAperti = new Set();
-// a pagina visibile: i capitoli con un seguito cortissimo non si comprimono
-function misuraCapitoli() {
-  document.querySelectorAll('#artBody .fold:not(.open)').forEach(box => {
-    if (box.scrollHeight > PEEK + 30) return;
-    const btn = box.nextElementSibling;
-    box.replaceWith(...box.firstElementChild.children);
-    if (btn && btn.classList.contains('fold-toggle')) btn.remove();
-  });
-}
-function comprimiCapitoli(root) {
-  root.querySelectorAll('.t-sec > .t-text').forEach((tx, k) => {
-    const primo = [...tx.children].find(el => el.tagName === 'P');
-    if (!primo) return;
-    // capitoli fatti di elenchi con sottotitoli (es. gli artisti divisi per tecnica, il team): restano interi
-    if (primo.previousElementSibling && primo.previousElementSibling.tagName === 'H5') return;
-    const resto = [], dopo = [];
-    for (let el = primo.nextElementSibling; el; el = el.nextElementSibling) (el.classList.contains('catalogs') ? dopo : resto).push(el);
-    if (!resto.length) return;
-    const ap = capAperti.has(k), id = 'cap-' + k;
-    const box = document.createElement('div');
-    box.className = 'fold' + (ap ? ' open' : ''); box.id = id; box.inert = !ap; if (ap) box.style.maxHeight = 'none';
-    const inn = document.createElement('div'); inn.className = 'fold-in'; box.append(inn);
-    resto.forEach(el => inn.append(el));
-    const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'fold-toggle'; btn.dataset.cap = k;
-    btn.setAttribute('aria-controls', id); btn.setAttribute('aria-expanded', ap); btn.textContent = t(ap ? 'aboutLess' : 'aboutMore');
-    primo.after(box, btn, ...dopo);
-  });
-}
-// biografie degli artisti: si vede subito un pezzo lungo quanto la biografia di Antonio Alberti,
-// il resto si apre con "Continua a leggere" (il testo prosegue senza interruzioni)
-const BIO_MISURA = 'Antonio Alberti';
-let bioAperta = false;
+// biografie degli artisti: i paragrafi del testo, senza foto, titoli e separatori (la biografia si vede tutta)
 const bioParas = testo => testo.trim().split(/\n\s*\n/).map(b => b.trim()).filter(b => b && !b.startsWith('!') && !b.startsWith('#') && b !== '---')
   .map(b => `<p>${inlineMd(b.replace(/\n/g, ' '))}</p>`).join('');
-function preparaBio(p) {
-  const tx = document.querySelector('#artBody .prose .t-text');
-  if (!tx || p.nome === BIO_MISURA) return;
-  const rif = (SEZIONI.find(x => x.id === 'artisti').voci || []).find(v => v.nome === BIO_MISURA);
-  if (!rif || !rif.testo) return;
-  const clip = document.createElement('div'); clip.className = 'bio-clip'; clip.id = 'bioClip';
-  [...tx.children].forEach(el => clip.append(el));
-  tx.append(clip);
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'fold-toggle'; btn.id = 'bioToggle'; btn.setAttribute('aria-controls', 'bioClip');
-  tx.append(btn);
-  clip._rif = bioParas(rif.testo);   // si misura quando la pagina è visibile (vedi openArticle)
-}
-// altezza della biografia di riferimento, nella stessa colonna; il taglio cade alla fine di una riga
-function misuraBio() {
-  const clip = document.getElementById('bioClip'), btn = document.getElementById('bioToggle');
-  if (!clip) return;
-  const prova = document.createElement('div');
-  prova.className = 'bio-prova'; prova.innerHTML = clip._rif;
-  clip.parentElement.append(prova);
-  // una riga di margine: se il testo supera quello di Antonio di una riga sola (capita su alcuni schermi) si vede tutto, senza pulsante
-  const riga = parseFloat(getComputedStyle(prova.querySelector('p') || prova).lineHeight) || 26;
-  const H = prova.offsetHeight + riga; prova.remove();
-  const top = clip.getBoundingClientRect().top;
-  let taglio = 0;
-  clip.querySelectorAll('p').forEach(par => {
-    const r = document.createRange(); r.selectNodeContents(par);
-    [...r.getClientRects()].forEach(q => { const b = q.bottom - top; if (b <= H + 3 && b > taglio) taglio = b; });
-  });
-  const serve = clip.scrollHeight > taglio + 8 && taglio > 0;
-  clip.classList.toggle('cut', serve); btn.hidden = !serve;
-  clip._h = Math.ceil(taglio);
-  clip.classList.toggle('open', bioAperta);
-  clip.style.maxHeight = (!serve || bioAperta) ? 'none' : clip._h + 'px';
-  btn.setAttribute('aria-expanded', bioAperta); btn.textContent = t(bioAperta ? 'aboutLess' : 'aboutMore');
-}
-function bioToggle() {
-  const clip = document.getElementById('bioClip'), btn = document.getElementById('bioToggle');
-  const full = clip.scrollHeight;
-  bioAperta = !bioAperta;
-  if (bioAperta) {
-    clip.style.maxHeight = clip._h + 'px'; void clip.offsetHeight;
-    clip.style.maxHeight = full + 'px';
-    setTimeout(() => { if (bioAperta) clip.style.maxHeight = 'none'; }, 650);
-  } else {
-    const dopo = btn.getBoundingClientRect().top - (full - clip._h);
-    if (dopo < 150) { article.style.overflowAnchor = 'none'; article.scrollTo({ top: Math.max(0, article.scrollTop + dopo - innerHeight * .55), behavior: reduceMotion ? 'auto' : 'smooth' }); setTimeout(() => { article.style.overflowAnchor = ''; }, 900); }
-    clip.style.maxHeight = full + 'px'; void clip.offsetHeight;
-    clip.style.maxHeight = clip._h + 'px';
-  }
-  clip.classList.toggle('open', bioAperta);
-  btn.setAttribute('aria-expanded', bioAperta); btn.textContent = t(bioAperta ? 'aboutLess' : 'aboutMore');
-}
-window.addEventListener('resize', () => { if (!article.hidden) misuraBio(); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!article.hidden) misuraBio(); });
 // una foto della fila "Opere": se c'è il titolo sta sotto la foto; la scheda tecnica si apre toccando la foto o il titolo
 function operaHtml(o, k, nome) {
   if (typeof o === 'string') o = { src: o };
@@ -2353,7 +2240,6 @@ function trovaVoce(h) {
 function apriDaLink(h) {
   const tv = trovaVoce(h); if (!tv) return;
   [active, projActive] = tv;
-  bioAperta = false; capAperti = new Set();
   rerendering = true; openArticle(projActive); rerendering = false;
   try { history.replaceState(history.state, '', '#' + h); } catch (e) {}
   document.getElementById(SEZIONI[active].id).scrollIntoView();   // sotto, il sito è già alla sezione giusta
@@ -2367,14 +2253,12 @@ function openArticle(i) {
   article.dataset.voce = active + ':' + i;
   if (p.fondo) { article.dataset.fondo = [p.fondoLargo && 'largo', p.fondoColore && 'colore'].filter(Boolean).join(' '); article.style.setProperty('--fondo-img', `url("${p.fondo}")`); }
   else delete article.dataset.fondo;
-  if (!rerendering) bioAperta = false;
-  aboutOpen = false; article.classList.remove('slide', 'closing'); document.getElementById('artBody').classList.remove('about-page');
-  if (!rerendering) aboutRitorno = document.activeElement;   // dove torna il fuoco quando si chiude
-  if (!rerendering) capAperti = new Set();   // un nuovo progetto parte con i capitoli chiusi
+  aboutOpen = false; article.classList.remove('slide', 'closing'); artBody.classList.remove('about-page');
+  if (!rerendering) { aboutRitorno = document.activeElement; clearTimeout(chiusura); }   // dove torna il fuoco quando si chiude; riaperta mentre si chiudeva: resta aperta
   document.getElementById('artLabel').textContent = '';
   document.getElementById('artBack').textContent = s.nome;
   const head = `<div><h2 id="artTitle">${corsivo(p.nome)}</h2>${p.sottotitolo ? `<p class="art-sub">${esc(p.sottotitolo)}</p>` : ''}</div>`;
-  document.getElementById('artBody').classList.toggle('proj-flow', s.id === 'progetti');   // progetti: foto sotto il testo anche a schermo largo
+  artBody.classList.toggle('proj-flow', s.id === 'progetti');   // progetti: foto sotto il testo anche a schermo largo
   article.classList.toggle('pag-artista', !!p.opere);
   if (p.opere) {
     // biografia con accanto la prima foto dello scorrimento, poi le opere in fila
@@ -2384,7 +2268,7 @@ function openArticle(i) {
     const paras = bioParas(p.testo);
     const art = s.voci.filter(v => v.opere), k = art.indexOf(p), prima = art[(k - 1 + art.length) % art.length], dopo = art[(k + 1) % art.length];
     const hero = p.hero || { src: p.foto[0] };
-    document.getElementById('artBody').innerHTML = `
+    artBody.innerHTML = `
       <section class="a-hero"><img src="${esc(hero.src)}" alt="" style="object-position:${esc(hero.pos || 'center')}${hero.zoom ? `; transform:scale(${+hero.zoom}); transform-origin:${esc(hero.pos || 'center')}` : ''}"></section>
       <div class="a-corpo">
       <div class="a-hero-txt"><h2 id="artTitle">${corsivo(p.nome)}</h2>${p.origine ? `<p class="a-orig">${esc(p.origine)}</p>` : ''}</div>
@@ -2405,18 +2289,15 @@ function openArticle(i) {
   } else {
     const hero = p.copertina ? `<figure class="art-hero"><img src="${esc(p.copertina)}" alt="${esc(p.nome)}"${p.copertinaPos ? ` style="object-position:${esc(p.copertinaPos)}"` : ''}>${p.copertinaCap ? `<figcaption>${inlineMd(p.copertinaCap)}</figcaption>` : ''}</figure>` : '';
     const scheda = p.scheda ? `<dl class="scheda">${p.scheda.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${inlineMd(v)}</dd></div>`).join('')}</dl>` : '';
-    document.getElementById('artBody').innerHTML = head + hero + scheda + `
+    artBody.innerHTML = head + hero + scheda + `
     ${p.testo.includes('![') ? '' : `<figure><img src="${p.foto[0]}" alt="${esc(p.nome)}"></figure>`}
     <div class="prose">${testoHtml(p.testo)}</div>${s.id === 'progetti' ? fineProgetto(s, p) : ''}`;
-    if (s.id === 'progetti') { rigaFoto(document.getElementById('artBody')); colonne(document.getElementById('artBody')); }
-    if (p.comprimi) comprimiCapitoli(document.getElementById('artBody'));
+    if (s.id === 'progetti') { rigaFoto(artBody); colonne(artBody); }
   }
   article.hidden = false;
   article.scrollTop = 0;
   testataSuFoto();
-  if (s.id === 'progetti') righeFoto(document.getElementById('artBody'));   // serve la pagina visibile per misurare la larghezza
-  misuraBio();
-  misuraCapitoli();
+  if (s.id === 'progetti') righeFoto(artBody);   // serve la pagina visibile per misurare la larghezza
   // opere: si parte dalla terza, così la fila curva è piena da tutti e due i lati
   const otr = document.getElementById('otrack');
   if (otr && otr.children.length > 2) {
@@ -2435,8 +2316,7 @@ const FRECCIA_SX = '<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 1 1.
 const FRECCIA_DX = '<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1 8.5 8 2 15" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 // fondo della riga in alto quando è ferma in cima (serve per portare BIOGRAFIA / OPERE proprio sotto)
 function testataFondo() {
-  const h = article.querySelector('.panel-inner > header');
-  return article.getBoundingClientRect().top + (parseFloat(getComputedStyle(article).paddingTop) || 0) + (parseFloat(getComputedStyle(h).top) || 0) + h.offsetHeight;
+  return article.getBoundingClientRect().top + (parseFloat(getComputedStyle(article).paddingTop) || 0) + (parseFloat(getComputedStyle(artTestata).top) || 0) + artTestata.offsetHeight;
 }
 function vaiScheda(dove) {
   const el = dove === 'opere' ? article.querySelector('#artBody .opere') : document.getElementById('aTabs');
@@ -2454,8 +2334,8 @@ function schedeAttive() {
 }
 // riga in alto trasparente finché sotto c'è l'opera grande
 function testataSuFoto() {
-  const h = article.querySelector('.panel-inner > header'), hero = article.querySelector('#artBody .a-hero'), corpo = article.querySelector('#artBody .a-corpo');
-  if (hero) article.style.setProperty('--hh', h.offsetHeight + 'px');
+  const hero = article.querySelector('#artBody .a-hero'), corpo = article.querySelector('#artBody .a-corpo');
+  if (hero) article.style.setProperty('--hh', artTestata.offsetHeight + 'px');
   const fondo = testataFondo();
   article.classList.toggle('su-foto', !!corpo && !article.hidden && corpo.getBoundingClientRect().top > fondo + 1);
   // il nome sparisce piano piano negli ultimi 150 px prima della riga in alto
@@ -2480,8 +2360,10 @@ function curvaOpere() {
   const tr = document.getElementById('otrack');
   if (!tr || !tr.classList.contains('curva') || article.hidden) return;
   const centro = tr.scrollLeft + tr.clientWidth / 2;
-  tr.querySelectorAll(':scope > figure').forEach(f => {
-    const w = f.offsetWidth, u = w + 12, sx = f.offsetLeft + w / 2 - centro, d = sx / u;
+  // prima si leggono le misure di tutte le opere, poi si girano: così il browser non ricalcola la pagina a ogni opera
+  const figs = [...tr.querySelectorAll(':scope > figure')].map(f => [f, f.offsetWidth, f.offsetLeft]);
+  figs.forEach(([f, w, sinistra]) => {
+    const u = w + 12, sx = sinistra + w / 2 - centro, d = sx / u;
     const t = Math.abs(d), x = curvaPos(d) * u - sx, g = f.querySelector('.gira');
     if (!g) return;
     g.style.transform = reduceMotion ? '' :
@@ -2509,18 +2391,17 @@ function allineaOpere() {
 window.addEventListener('resize', allineaOpere);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(allineaOpere);
 // About us: una pagina a sé che scorre dentro da destra verso sinistra (e richiudendola esce verso destra)
-let aboutOpen = false, aboutRitorno = null;
+let aboutOpen = false, aboutRitorno = null, chiusura = 0;   // chiusura: il timer dell'uscita animata di About us
 function openAbout() {
   const s = SEZIONI.find(x => x.id === 'about');
-  const body = document.getElementById('artBody');
-  if (!rerendering) aboutRitorno = document.activeElement;
+  if (!rerendering) { aboutRitorno = document.activeElement; clearTimeout(chiusura); }   // riaperta mentre si chiudeva: resta aperta
   aboutOpen = true;
   delete article.dataset.fondo;
   document.getElementById('artLabel').textContent = '';
   document.getElementById('artBack').textContent = 'Home';
-  body.classList.remove('proj-flow'); body.classList.add('about-page'); article.classList.remove('pag-artista', 'su-foto');
-  body.innerHTML = `<div><h2 id="artTitle">${esc(s.nome)}</h2></div>
-    <div class="prose">${aboutHtml(s)}</div>`;
+  artBody.classList.remove('proj-flow'); artBody.classList.add('about-page'); article.classList.remove('pag-artista', 'su-foto');
+  artBody.innerHTML = `<div><h2 id="artTitle">${esc(s.nome)}</h2></div>
+    <div class="about-cols${s.foto ? ' con-foto' : ''}"><div class="prose">${aboutHtml(s)}</div>${s.foto ? `<figure class="about-foto"><img src="${s.foto}" alt="Outframe"></figure>` : ''}</div>`;
   article.classList.remove('closing');
   article.classList.toggle('slide', !rerendering && !reduceMotion);
   article.hidden = false;
@@ -2540,17 +2421,16 @@ function closeArticle(fromPop) {
     aboutOpen = false;
     if (aboutRitorno && aboutRitorno.focus) aboutRitorno.focus({ preventScroll: true });
   };
-  if (aboutOpen && !reduceMotion) { article.classList.add('slide', 'closing'); setTimeout(fine, 520); }
+  if (aboutOpen && !reduceMotion) { article.classList.add('slide', 'closing'); chiusura = setTimeout(fine, 520); }
   else fine();
 }
 document.getElementById('artBack').addEventListener('click', () => closeArticle());
-document.getElementById('artBody').addEventListener('click', e => {
-  if (e.target.closest('#bioToggle')) return bioToggle();
+artBody.addEventListener('click', e => {
   const sk = e.target.closest('[data-vai]');
   if (sk) return vaiScheda(sk.dataset.vai);
   const il = e.target.closest('a.int-link');
   if (il) { e.preventDefault(); return apriDaLink(il.getAttribute('href').slice(1)); }
-  const foto = e.target.closest('.art-hero img, .t-figs img, .otrack .ofr');
+  const foto = e.target.closest('.art-hero img, .t-figs img, .otrack .ofr, .about-foto img');
   if (foto) return lbOpen(foto.tagName === 'IMG' ? foto : foto.querySelector('img'));
   const op = e.target.closest('[data-opera]');
   if (op) {
@@ -2558,14 +2438,6 @@ document.getElementById('artBody').addEventListener('click', e => {
     sch.classList.toggle('open', apri); sch.inert = !apri;
     op.closest('figure').classList.toggle('sch-open', apri);
     op.closest('figure').querySelector('.opera-tit').setAttribute('aria-expanded', apri);
-    return;
-  }
-  const f = e.target.closest('.fold-toggle[data-cap]');
-  if (f) {
-    const k = +f.dataset.cap, ap = !capAperti.has(k);
-    ap ? capAperti.add(k) : capAperti.delete(k);
-    piega(f, document.getElementById('cap-' + k), ap, article);
-    return;
   }
 });
 
@@ -2594,8 +2466,8 @@ function vBuild() {
   const N = vCat.pagine.length / 2;
   for (let k = 0; k < N; k++) {
     const leaf = document.createElement('div'); leaf.className = 'v-leaf';
-    const f = document.createElement('div'); f.className = 'v-face front' + (k === 0 ? ' cover' : '');
-    const b = document.createElement('div'); b.className = 'v-face back' + (k === N - 1 ? ' backcover' : '');
+    const f = document.createElement('div'); f.className = 'v-face front' + (k === 0 ? ' v-copertina' : '');
+    const b = document.createElement('div'); b.className = 'v-face back' + (k === N - 1 ? ' v-retro' : '');
     const fi = vImg(2 * k), bi = vImg(2 * k + 1); if (fi) f.appendChild(fi); if (bi) b.appendChild(bi);
     leaf.append(f, b); vShift.appendChild(leaf); vLeaves.push(leaf);
   }
@@ -2725,7 +2597,7 @@ function popLayer(layer, fromPop) {
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
 let lbList = [], lbI = 0, lbFrom = null;
 // le foto della pagina aperta, nell'ordine in cui si vedono (non i video, non le foto nascoste su questo schermo)
-const lbFoto = () => [...document.querySelectorAll('#artBody .art-hero img, #artBody .t-figs img, #artBody .otrack img')].filter(im => im.getClientRects().length);
+const lbFoto = () => [...document.querySelectorAll('#artBody .art-hero img, #artBody .t-figs img, #artBody .otrack img, #artBody .about-foto img')].filter(im => im.getClientRects().length);
 function lbDidascalia(im) {
   const fig = im.closest('.otrack figure');
   if (fig) {
@@ -2742,7 +2614,10 @@ function lbShow() {
   lbImg.classList.add('load');
   const src = im.currentSrc || im.src;
   const pre = new Image();
-  pre.onload = pre.onerror = () => { lbImg.src = src; lbImg.alt = im.alt || ''; lbImg.classList.remove('load'); lbSfondo(src); };
+  pre.onload = pre.onerror = () => {
+    if (lb.hidden || lbList[lbI] !== im) return;   // nel frattempo si è passati a un'altra foto o si è chiuso: questa non serve più
+    lbImg.src = src; lbImg.alt = im.alt || ''; lbImg.classList.remove('load'); lbSfondo(src);
+  };
   pre.src = src;
   document.getElementById('lbCap').innerHTML = lbDidascalia(im);
   document.getElementById('lbCount').textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : '';
@@ -2894,15 +2769,13 @@ else if (SEZIONI.some(s => s.id === hashSec)) document.getElementById(hashSec).s
 else if (hashSec) {
   // link diretto a un progetto o a un artista (#il-peso-del-cielo, #antonio-alberti…): si apre la sua pagina,
   // e sotto il sito è già alla sezione giusta, così chiudendo si ritrovano le schede
-  SEZIONI.some((s, si) => (s.voci || []).some((v, i) => {
-    if (!v.testo || slug(v.nome) !== hashSec) return false;
-    document.getElementById(s.id).scrollIntoView();
-    active = si; projActive = i;
-    rerendering = true; openArticle(i); rerendering = false;
-    return true;
-  }));
+  const tv = trovaVoce(hashSec);
+  if (tv) {
+    [active, projActive] = tv;
+    document.getElementById(SEZIONI[active].id).scrollIntoView();
+    rerendering = true; openArticle(projActive); rerendering = false;
+  }
 }
 </script>
-
 </body>
 </html>
