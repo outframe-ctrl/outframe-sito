@@ -689,8 +689,9 @@
     /* pagine degli artisti: la foto grande in alto esce dalla colonna e va da un bordo all'altro della finestra
        (-29px = 28px di margine interno + 1px del bordo; il resto è lo spazio bianco ai lati della colonna) */
     .a-hero{margin-left:calc(-29px - (100vw - 1200px) / 2); margin-right:calc(-29px - (100vw - 1200px) / 2);}
-    /* il foglio bianco con biografia e opere, salendo, copre la foto per tutta la larghezza e non solo nella colonna */
-    .a-corpo{box-shadow:0 0 0 100vmax var(--paper); clip-path:inset(0 -100vmax);}
+    /* il foglio bianco con biografia e opere, salendo, copre la foto per tutta la larghezza e non solo nella colonna.
+       Il foglio è allargato con un livello dietro al testo e non con un ritaglio, che tagliava via il nome dell'artista sopra la foto */
+    .a-corpo::before{content:""; position:absolute; top:0; bottom:0; left:calc(-1px - (100vw - 1200px) / 2); right:calc(-1px - (100vw - 1200px) / 2); z-index:-1; background:var(--paper); pointer-events:none;}
     .p-fine{box-shadow:0 0 0 100vmax var(--fondo); clip-path:inset(0 -100vmax);}
   }
   @media (max-width:900px){
